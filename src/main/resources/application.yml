@@ -1,0 +1,26 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+spring:
+  application:
+    name: inventory-reconcile
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+app:
+  data-dir: ./data
+  # 自动平账阈值：数量差绝对值 ≤ 该值且被判定为「可忽略」时自动核销
+  auto-writeoff-threshold: 2
+  # 单源采集模拟耗时（毫秒），演示"日终文件下载"的长任务特性
+  collect-delay-ms: 250
+
+logging:
+  level:
+    root: INFO
+    com.myzhgjb.inventory: INFO

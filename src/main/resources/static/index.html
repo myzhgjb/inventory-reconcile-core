@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>库存三源对账 · 长任务工作台</title>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">IR</div>
+        <div class="brand-text">
+            <h1>库存三源对账</h1>
+            <p>系统账 / 实物账 / 渠道账 · 采集 → 识别 → 自动核销 → 人工裁决 → 关账</p>
+        </div>
+    </div>
+    <div class="top-actions">
+        <span class="pill" id="thresholdBadge">自动阈值 ±--</span>
+        <span class="pill pill-ok" id="cpBadge">检查点 --</span>
+        <button class="btn primary" id="btnSeed">一键造演示任务</button>
+        <button class="btn ghost" id="btnReset">重置</button>
+    </div>
+</header>
+
+<main>
+    <section class="kpis" id="kpis"></section>
+
+    <div class="layout">
+        <aside class="panel list-panel">
+            <div class="panel-head">
+                <h2>对账任务</h2>
+                <button class="btn small" id="btnNew">+ 新建</button>
+            </div>
+            <div class="order-list" id="taskList">
+                <div class="empty">暂无任务，点右上角「一键造演示任务」</div>
+            </div>
+        </aside>
+
+        <section class="panel detail-panel" id="detail">
+            <div class="empty big">
+                <div class="empty-icon">◷</div>
+                <p>选择左侧任务查看三源对比、差异明细与裁决面板</p>
+            </div>
+        </section>
+    </div>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>
